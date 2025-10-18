@@ -1,0 +1,148 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f8f9fa; /* fondo */
+    color: #333; /* texto */
+}
+
+.container {
+    max-width: 1200px; /* tamanio limite */
+    margin: 0 auto; /* centrar horizontalmente */
+    padding: 0 20px; /* 20px de espacio izquierda */
+}
+
+/* Encabezado */
+.main-header {
+    background-color: #e84646;
+    padding: 10px 0;
+    color: white;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5em;
+    margin: 0;
+}
+
+/* Navegación */
+.main-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li {
+    margin: 0 15px;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    padding: 5px 0;
+}
+
+.main-nav a:hover {
+    border-bottom: 2px solid white;
+}
+
+.main-nav a.disabled {
+    color: #f0a1a1;
+    pointer-events: none; /* Evita que el enlace sea clickeable */
+}
+
+/* Formulario de búsqueda */
+.search-form {
+    display: flex;
+}
+
+.search-form input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+}
+
+.search-form button {
+    padding: 8px 12px;
+    border: none;
+    background-color: #dc3545;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Contenido Principal */
+.welcome-title {
+    text-align: center;
+    margin: 40px 0;
+    font-size: 2.5em;
+    color: #333;
+}
+
+/* Cuadrícula de productos */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columnas del mismo tama;o */
+    gap: 30px;/* separacion en cada producto */
+    margin-bottom: 40px;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+    padding: 20px;/*espacio interno */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 1em;
+    margin: 0 0 15px 0;
+    flex-grow: 1; /* Empuja el botón hacia abajo */
+}
+
+.details-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1em;
+}
+
+.details-button:hover {
+    background-color: #0056b3;
+}
+
+
+.logo-nav-wrapper {
+    display: flex;
+    align-items: center; /* Alinea verticalmente el logo y el menú */
+}
+
+/* Y un pequeño ajuste para dar espacio entre el logo y el menú */
+.main-nav {
+    margin-left: 40px;
+}

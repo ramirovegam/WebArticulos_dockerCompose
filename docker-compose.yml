@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  web:
+    build: ./web
+    container_name: servidor_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/var/www/html
+    networks:
+      - red_web
+      - red_db
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:11
+    container_name: servidor_bd
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: productosdb
+      MYSQL_USER: userweb
+      MYSQL_PASSWORD: user123
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d
+    networks:
+      - red_db
+
+# Redes separadas
+networks:
+  red_web:
+    driver: bridge
+  red_db:
+    driver: bridge
+
+# Volumen persistente
+volumes:
+  db_data:
